@@ -1,0 +1,88 @@
+<!-- ✅ الملف: visualizer.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Neural Visualizer</title>
+  <style>
+    body {
+      background: #111;
+      color: #0ff;
+      font-family: monospace;
+      padding: 10px;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    #controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #222;
+      padding: 10px;
+      border-bottom: 1px solid #0ff;
+    }
+
+    button {
+      background: #0ff;
+      border: none;
+      padding: 5px 10px;
+      font-weight: bold;
+      color: #111;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    #logContainer {
+      height: calc(100vh - 70px);
+      overflow-y: auto;
+      padding: 10px;
+    }
+
+    .step {
+      border-left: 4px solid #0ff;
+      padding-left: 10px;
+      margin-bottom: 10px;
+      animation: glow 0.5s ease-in-out;
+    }
+
+    @keyframes glow {
+      from { border-color: #033; color: #033; }
+      to { border-color: #0ff; color: #0ff; }
+    }
+  </style>
+</head>
+<body>
+  <div id="controls">
+    <h3>🧠 Neural Steps</h3>
+    <div>
+      <button onclick="toggleLogs()">إخفاء/إظهار</button>
+      <button onclick="clearLogs()">مسح</button>
+    </div>
+  </div>
+
+  <div id="logContainer"></div>
+
+  <script>
+    const { ipcRenderer } = require('electron');
+    const container = document.getElementById('logContainer');
+    let visible = true;
+
+    ipcRenderer.on('neural-log', (_, log) => {
+      if (!visible) return;
+      const el = document.createElement('div');
+      el.className = 'step';
+      el.textContent = log;
+      container.appendChild(el);
+      container.scrollTop = container.scrollHeight;
+    });
+
+    function toggleLogs() {
+      visible = !visible;
+    }
+
+    function clearLogs() {
+      container.innerHTML = '';
+    }
+  </script>
+</body>
+</html>

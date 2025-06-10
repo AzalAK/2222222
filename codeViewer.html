@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>Code Output</title>
+  <style>
+    body {
+      background: #121212;
+      color: #00FFCC;
+      font-family: monospace;
+      padding: 20px;
+    }
+    pre {
+      background-color: #1e1e1e;
+      border-left: 5px solid #00FFCC;
+      padding: 10px;
+      overflow-x: auto;
+      max-height: 90vh;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <h2>💻 كود البوت:</h2>
+  <pre id="codeBlock">بانتظار الكود...</pre>
+
+  <script>
+    const { ipcRenderer } = require('electron');
+    ipcRenderer.on('display-code', (_, code) => {
+      document.getElementById('codeBlock').textContent = code;
+    });
+  </script>
+</body>
+</html>
